@@ -11,14 +11,9 @@ st.set_page_config(
 def init_state() -> None:
     """アプリ起動時に session_state の初期データを準備する。"""
     if "tasks" not in st.session_state:
-        # C03の画面イメージに合わせた初期サンプルデータ
-        st.session_state.tasks = [
-            {"id": 1, "title": "宿題をする", "done": True},
-            {"id": 2, "title": "買い物に行く", "done": False},
-            {"id": 3, "title": "メールを返信する", "done": True},
-        ]
+        st.session_state.tasks = []
     if "next_id" not in st.session_state:
-        st.session_state.next_id = 4
+        st.session_state.next_id = 1
     if "filter_mode" not in st.session_state:
         st.session_state.filter_mode = "すべて"
 
@@ -487,7 +482,12 @@ def main() -> None:
             st.session_state.filter_mode,
         )
 
-        if not filtered_tasks:
+        if not st.session_state.tasks:
+            st.markdown(
+                '<div class="empty-state">タスクがありません。新しいタスクを追加しましょう。</div>',
+                unsafe_allow_html=True,
+            )
+        elif not filtered_tasks:
             st.markdown(
                 '<div class="empty-state">該当するタスクはありません</div>',
                 unsafe_allow_html=True,
